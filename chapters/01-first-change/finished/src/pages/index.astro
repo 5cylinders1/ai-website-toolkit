@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Visit the workshop | Tambour Cabinetry</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #23372e;
+        background: #f7f4ed;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      header, main, footer { width: min(100% - 3rem, 56rem); margin-inline: auto; }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 1.35rem 0; border-bottom: 1px solid #a7b1a3; }
+      .brand { font: 1.45rem Georgia, serif; letter-spacing: -.03em; }
+      .section-link { font-size: .85rem; color: #345044; text-underline-offset: .24em; }
+      a:focus-visible { outline: 2px solid #386443; outline-offset: 4px; }
+      main { padding-block: clamp(2rem, 5vw, 3.7rem); }
+      h1, h2 { font-family: Georgia, serif; font-weight: 400; margin: 0; line-height: 1.1; }
+      h1 { font-size: clamp(2.8rem, 6.6vw, 4.6rem); letter-spacing: -.06em; }
+      .intro { max-width: 42rem; font-size: 1.1rem; line-height: 1.55; margin: 1.1rem 0 2rem; }
+      .details { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid #a7b1a3; }
+      .details section { padding: 1.6rem 0 1.3rem; }
+      .details section + section { border-left: 1px solid #a7b1a3; padding-left: 2rem; }
+      h2 { font-size: 1.65rem; letter-spacing: -.035em; margin-bottom: .8rem; }
+      .details p { line-height: 1.55; margin: .45rem 0; }
+      .hours { color: #2b4836; font-weight: 650; }
+      footer { font-size: .8rem; padding-bottom: 1.5rem; color: #4e5f54; }
+      @media (max-width: 38rem) {
+        .details { grid-template-columns: 1fr; }
+        .details section + section { border-left: 0; border-top: 1px solid #a7b1a3; padding-left: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Tambour Cabinetry</span>
+      <a class="section-link" href="#consultations">Consultations</a>
+    </header>
+    <main>
+      <h1>Visit the workshop</h1>
+      <p class="intro">Planning a kitchen or a built-in? Come see wood samples, compare finishes, and talk through the space you have in mind.</p>
+      <div class="details">
+        <section aria-labelledby="hours-title">
+          <h2 id="hours-title">Workshop hours</h2>
+          <p>Monday to Friday 9 am to 5 pm</p>
+          <p class="hours">Saturday 10 am to 2 pm</p>
+          <p>Sunday closed</p>
+        </section>
+        <section id="consultations" aria-labelledby="consultation-title">
+          <h2 id="consultation-title">Plan a consultation</h2>
+          <p>Bring a sketch or a few photos of your room. Saturday consultations run during these hours.</p>
+          <p class="hours">Saturday 10 am to 2 pm</p>
+        </section>
+      </div>
+    </main>
+    <footer>Fictional cabinet shop for the Wallace Shift website guide.</footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "businessName": "Your business name",
+  "website": "https://your-business.example",
+  "publicContactEmail": "hello@your-business.example",
+  "serviceArea": "Your city or service area",
+  "weekdayHours": "Your confirmed weekday hours",
+  "saturdayHours": "Your confirmed Saturday hours",
+  "sundayHours": "Your confirmed Sunday hours"
+}

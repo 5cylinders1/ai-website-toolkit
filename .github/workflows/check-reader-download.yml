@@ -1,0 +1,60 @@
+name: Check the pilot download
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  chapter:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download and unpack as a reader
+        shell: pwsh
+        run: |
+          $release = 'https://github.com/5cylinders1/ai-website-toolkit/releases/download/pilot-v0.1.0'
+          $archive = Join-Path $env:RUNNER_TEMP 'toolkit.zip'
+          Invoke-WebRequest "$release/ai-website-toolkit-pilot-v0.1.0.zip" -OutFile $archive
+          $directory = Join-Path $env:RUNNER_TEMP 'reader'
+          Expand-Archive $archive $directory
+          $starter = Get-ChildItem $directory -Recurse -Directory -Filter starter | Select-Object -First 1
+          if (!$starter) { throw 'Starter folder missing' }
+          "STARTER=$($starter.FullName)" >> $env:GITHUB_ENV
+      - name: Build, inspect, save and restore the Saturday hours
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location $env:STARTER
+          npm ci
+          git init
+          git config user.name 'Toolkit Reader'
+          git config user.email 'reader@example.invalid'
+          git add .
+          git commit -m 'Save the original shop hours'
+          function Confirm-Hours([string]$expected, [string]$absent) {
+            npm run build
+            $page = Get-Content -Raw (Join-Path 'dist' 'index.html')
+            if ([regex]::Matches($page, [regex]::Escape($expected)).Count -ne 2 -or $page.Contains($absent)) {
+              throw "The built homepage did not display the expected two copies of $expected"
+            }
+          }
+          $old = 'Saturday 9 am to noon'
+          $new = 'Saturday 10 am to 2 pm'
+          Confirm-Hours $old $new
+          $files = Get-ChildItem src -File -Recurse | Where-Object { (Get-Content -Raw $_.FullName).Contains($old) }
+          foreach ($item in $files) {
+            $value = [IO.File]::ReadAllText($item.FullName).Replace($old, $new)
+            [IO.File]::WriteAllText($item.FullName, $value)
+          }
+          Confirm-Hours $new $old
+          git diff --check
+          git add src
+          git commit -m 'Update Saturday hours'
+          git revert --no-edit HEAD
+          Confirm-Hours $old $new
+          if (git status --porcelain) { throw 'Unexpected changes after restoring the original hours' }
